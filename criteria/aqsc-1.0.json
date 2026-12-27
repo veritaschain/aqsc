@@ -1,0 +1,180 @@
+{
+  "name": "AIMQL Security Check",
+  "short_name": "AQSC",
+  "version": "1.0",
+  "scheme_owner": "AI MQL合同会社",
+  "source": "https://ai-mql.com/aqsc",
+  "rule": "区分ごとの全項目を満たす場合に適合とする。",
+  "categories": {
+    "AQSC-I": {
+      "title": "Webフォームの情報管理",
+      "title_en": "Web form",
+      "unit": "1サイト・1フォーム",
+      "unit_en": "One form on one site",
+      "scope_limit": "標準の対象は一般的なWordPressの問い合わせ窓口です。決済、会員機能、医療情報、ファイル添付や複数システムと連携するフォームは、事前に対応範囲をご相談ください。サイト全体の脆弱性診断、侵害調査、継続監視は含みません。",
+      "scope_limit_en": "The standard review covers a typical WordPress contact form. Ask us first about payments, accounts, medical data, attachments or connections to multiple systems. Site-wide vulnerability testing, breach investigations and continuous monitoring are outside the scope.",
+      "items": [
+        {
+          "id": "I-01",
+          "title": "対象と通信",
+          "title_en": "Form address and connection",
+          "requirement": "申請したURLと一致し、入力ページと送信先の両方でHTTPSを使用している。",
+          "requirement_en": "The address matches the application. Both the form page and the submission endpoint use HTTPS.",
+          "evidence_example": "対象ページと送信先の設定",
+          "method": "ページのアドレス（URL）が申請どおりかを調べます。入力画面と送信先の両方で、通信を暗号化する仕組み（HTTPS）を使っているか確かめます。",
+          "nonconforming_example": "入力画面はHTTPSでも、送信先が暗号化されていないHTTPになっている。"
+        },
+        {
+          "id": "I-02",
+          "title": "収集する情報",
+          "title_en": "Data collected",
+          "requirement": "必須項目を利用目的に照らして説明でき、利用者も目的を確認できる。",
+          "requirement_en": "Each required field has a clear purpose that visitors can check.",
+          "evidence_example": "公開フォームと利用目的の案内",
+          "method": "必須欄を一つずつ読み、担当者に用途を伺います。送信前に利用者が読める案内と照合します。",
+          "nonconforming_example": "電話番号が必須なのに、何に使うかを説明できない。"
+        },
+        {
+          "id": "I-03",
+          "title": "通知・転送先",
+          "title_en": "Recipients and forwarding",
+          "requirement": "通知先と転送先が承認済みの一覧と一致し、旧委託先や退職者が残っていない。",
+          "requirement_en": "Notification and forwarding addresses match the approved list. Former providers and staff have been removed.",
+          "evidence_example": "宛先の一覧と転送設定を画面で照合",
+          "method": "宛先のほか、同じメールが届く相手（CC・BCC）や、受信した後の転送先も確認します。会社が許可した相手だけかを一覧と見比べます。",
+          "nonconforming_example": "契約が終わった制作会社への転送ルールが残っている。"
+        },
+        {
+          "id": "I-04",
+          "title": "保存と削除",
+          "title_en": "Retention and deletion",
+          "requirement": "保存場所ごとに保存期間と削除の担当者が決まり、削除手順を確認できる。",
+          "requirement_en": "Each storage location has a retention period and someone responsible for deletion. The deletion procedure can be demonstrated.",
+          "evidence_example": "保存設定とテスト用データの削除記録",
+          "method": "フォームの履歴や受信箱など、控えが残る場所ごとに期限と担当者を聞き、テスト用の控えを消す手順と記録を見ます。",
+          "nonconforming_example": "フォーム側は削除しているが、受信箱の保存期限がない。"
+        },
+        {
+          "id": "I-05",
+          "title": "閲覧権限",
+          "title_en": "Read access",
+          "requirement": "必要な担当者にだけ閲覧を認め、管理者ごとに個別アカウントと多要素認証を使用している。",
+          "requirement_en": "Only staff who need the information can view it. Each administrator uses a separate account and multifactor authentication.",
+          "evidence_example": "権限一覧と認証設定",
+          "method": "必要な人だけが回答を読めるか調べます。管理者が一人ずつ自分のアカウントを使い、パスワードとスマホの確認などを組み合わせているか（多要素認証）も見ます。",
+          "nonconforming_example": "複数人で管理者アカウントを共有している。"
+        },
+        {
+          "id": "I-06",
+          "title": "外部連携",
+          "title_en": "External integrations",
+          "requirement": "外部保存や生成AIなどの連携設定が申告と一致し、未承認の送信先がない。",
+          "requirement_en": "Connections to external storage, generative AI and other services match the declaration. No data goes to unapproved destinations.",
+          "evidence_example": "連携設定と社内の承認記録",
+          "method": "フォームから外部へ情報を渡す設定があるかを見て、連携先と送る情報を承認記録と比較します。",
+          "nonconforming_example": "申告にない外部の表計算サービスにも回答が送られる。"
+        },
+        {
+          "id": "I-07",
+          "title": "更新管理",
+          "title_en": "Updates",
+          "requirement": "本体とフォーム関連部品の更新担当が決まり、サポート切れや未処理の重要更新がない。",
+          "requirement_en": "Someone is responsible for updating the site software and form components. All are supported and no critical updates are outstanding.",
+          "evidence_example": "運用側の更新履歴と保守記録",
+          "method": "WordPress本体とフォーム関連の部品について、更新担当、サポート状況、重要な更新の適用履歴を照合します。",
+          "nonconforming_example": "サポートが終了したフォーム部品を使い続けている。"
+        },
+        {
+          "id": "I-08",
+          "title": "受信確認と初動",
+          "title_en": "Delivery and incident response",
+          "requirement": "許可を得て送った架空の問い合わせが指定先に届き、誤送信時の停止・連絡手順がある。",
+          "requirement_en": "An authorized test with fictional data reaches the intended recipient. Staff know how to stop misdirected messages and whom to notify.",
+          "evidence_example": "テスト結果と事故対応手順",
+          "method": "送信先の確認と許可を得てから、架空の問い合わせを送ります。指定先での受信を確認し、誤送信時に誰が止めて誰に知らせるかを伺います。",
+          "nonconforming_example": "指定先に届かない、または誤送信時の停止・連絡手順が決まっていない。"
+        }
+      ]
+    },
+    "AQSC-II": {
+      "title": "生成AIの利用管理",
+      "title_en": "Generative AI",
+      "unit": "1部門・1業務・1契約環境",
+      "unit_en": "One department, one task and one contract environment",
+      "scope_limit": "対象は申請した業務と契約環境に限ります。生成AI製品自体の安全性、出力の正しさ、全従業員の行動や法令遵守を保証するものではありません。自動送信や自律型エージェントの技術検証は含みません。",
+      "scope_limit_en": "The review covers only the submitted task and subscription environment. It gives no assurance about the AI product itself, the accuracy of its output, the conduct of all staff or legal compliance. Technical testing of automatic sending and autonomous agents is excluded.",
+      "items": [
+        {
+          "id": "II-01",
+          "title": "対象と責任者",
+          "title_en": "Scope and ownership",
+          "requirement": "利用目的と契約プランが明確で、許可する業務とその責任者が決まっている。",
+          "requirement_en": "The purpose and subscription plan are documented. The approved task and the person responsible are clearly identified.",
+          "evidence_example": "利用台帳と承認記録",
+          "method": "担当者に業務の開始から終了までを説明していただき、実際の契約プラン、用途、責任者を台帳と承認記録に照らします。",
+          "nonconforming_example": "許可された業務の範囲や責任者が決まっていない。"
+        },
+        {
+          "id": "II-02",
+          "title": "アカウント管理",
+          "title_en": "Account management",
+          "requirement": "業務用アカウントを管理し、個人契約の業務利用を禁止し、退職者のアクセス権を外している。",
+          "requirement_en": "The company manages work accounts, prohibits personal subscriptions for business use and removes access when staff leave.",
+          "evidence_example": "利用者一覧と権限の見直し記録",
+          "method": "業務用と個人用をどう見分けるかを実演していただき、利用者一覧と退職・異動時の権限見直し記録を見ます。",
+          "nonconforming_example": "個人契約で業務を行っている、または退職者が利用者の一覧に残っている。"
+        },
+        {
+          "id": "II-03",
+          "title": "入力制限",
+          "title_en": "Input restrictions",
+          "requirement": "個人情報、営業秘密、認証情報の直接入力を禁じ、架空のサンプルで除去手順を示せる。",
+          "requirement_en": "Direct entry of personal data, trade secrets and credentials is prohibited. Staff can demonstrate how to remove them using fictional examples.",
+          "evidence_example": "入力ルールと処理前後の例",
+          "method": "架空のメールを用意し、氏名や注文番号、署名、引用履歴などを外す前後を比較します。営業秘密・認証情報の入力禁止も確認します。",
+          "nonconforming_example": "本文だけを伏せ、引用した過去のメールに氏名が残っている。"
+        },
+        {
+          "id": "II-04",
+          "title": "学習と保存",
+          "title_en": "Training and retention",
+          "requirement": "入力内容をモデルの学習に利用しない契約または設定で、保持期間と削除手順を説明できる。",
+          "requirement_en": "The contract or settings exclude inputs from model training. Staff can explain retention periods and deletion procedures.",
+          "evidence_example": "契約条件とデータ利用設定",
+          "method": "会話をAIの学習に使わせない契約や設定になっているかを見ます。さらに、会話がいつまで残り、どうすれば消せるかも確認します。",
+          "nonconforming_example": "AIの学習に使われなくても、会話がいつまで残るか、どう消すかを説明できない。"
+        },
+        {
+          "id": "II-05",
+          "title": "共有と外部連携",
+          "title_en": "Sharing and integrations",
+          "requirement": "公開リンクと外部への連携を無効にするか、承認された範囲に制限している。",
+          "requirement_en": "Public links and external integrations are disabled or limited to approved uses.",
+          "evidence_example": "共有範囲と連携先の設定",
+          "method": "会話を公開するリンクを誰が作れるか、他のサービスに情報を送っているかを見ます。許可を得て、以前のリンクを確認し、架空の会話で誰が開けるかも試します。",
+          "nonconforming_example": "担当者だけが読めるはずの会話を、他の人も開ける。"
+        },
+        {
+          "id": "II-06",
+          "title": "出力の確認",
+          "title_en": "Output review",
+          "requirement": "社外に送る前に担当者が宛先と回答内容を確認している。",
+          "requirement_en": "A staff member checks the recipient and the content before sending a reply outside the company.",
+          "evidence_example": "承認手順と架空の処理例",
+          "method": "生成AIが用意した下書きで、担当者が宛先や日付、金額、約束の内容を元の記録と照合してから送る手順を見ます。",
+          "nonconforming_example": "納期を確認していないのに、AIが書いた確約をそのまま送信する。"
+        },
+        {
+          "id": "II-07",
+          "title": "教育と事故対応",
+          "title_en": "Training staff and responding to incidents",
+          "requirement": "利用者にルールを周知し、誤入力時の利用停止、連絡、記録保全の手順がある。",
+          "requirement_en": "Users have received the rules. If someone enters information by mistake, there are procedures to stop use, report the incident and preserve records.",
+          "evidence_example": "周知記録と対応手順",
+          "method": "利用者への周知記録を見て、誤入力を想定し、利用停止、社内連絡、記録の保全を誰が行うか順に伺います。",
+          "nonconforming_example": "誤入力した人が会話を消すだけで、社内への報告先が決まっていない。"
+        }
+      ]
+    }
+  }
+}

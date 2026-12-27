@@ -1,0 +1,101 @@
+{
+  "aqsc_declaration": "0.1",
+  "type": "self-declaration",
+  "category": "AQSC-I",
+  "criteria_version": "1.0",
+  "declarant": {
+    "legal_name": "株式会社サンプル商事（架空）",
+    "contact": "https://www.example.co.jp/contact/"
+  },
+  "object": {
+    "form_url": "https://www.example.co.jp/contact/",
+    "purpose_notice_url": "https://www.example.co.jp/privacy/",
+    "description": "コーポレートサイトのお問い合わせフォーム"
+  },
+  "items": [
+    {
+      "id": "I-01",
+      "status": "conforming",
+      "checked_on": "2026-12-28",
+      "evidence": [
+        { "kind": "observation", "summary": "公開ページのアドレスが申請どおりで、HTTPSで開くことを確認した。" },
+        { "kind": "screen", "summary": "フォームプラグインの設定画面で、送信先が同じサイトのHTTPSのアドレスであることを確認した。" }
+      ]
+    },
+    {
+      "id": "I-02",
+      "status": "conforming",
+      "checked_on": "2026-12-28",
+      "evidence": [
+        { "kind": "record", "summary": "必須4項目（氏名・会社名・メール・内容）の用途を一覧にし、プライバシーポリシーの利用目的と照合した。" },
+        { "kind": "observation", "summary": "送信ボタンの上に利用目的の案内へのリンクがあることを確認した。" }
+      ]
+    },
+    {
+      "id": "I-03",
+      "status": "conforming",
+      "checked_on": "2026-12-28",
+      "evidence": [
+        { "kind": "screen", "summary": "通知メールの宛先・CC・BCCと、受信側の転送ルールを画面で確認し、承認済みの宛先一覧（2件）と一致した。旧委託先と退職者は含まれない。" }
+      ]
+    },
+    {
+      "id": "I-04",
+      "status": "conforming",
+      "checked_on": "2026-12-27",
+      "evidence": [
+        { "kind": "record", "summary": "控えが残る3か所（フォームの履歴、共有受信箱、顧客管理表）ごとに、保存期間と削除担当を定めた一覧を確認した。" },
+        { "kind": "test", "summary": "テスト用の問い合わせ1件を3か所すべてから削除し、手順と実施日を記録した。" }
+      ]
+    },
+    {
+      "id": "I-05",
+      "status": "conforming",
+      "checked_on": "2026-12-27",
+      "evidence": [
+        { "kind": "screen", "summary": "管理画面の利用者一覧で、回答を読める権限が担当者3名だけであること、管理者が個別アカウントであることを確認した。" },
+        { "kind": "screen", "summary": "管理者2名の多要素認証が有効であることを、各自の設定画面で確認した。" }
+      ]
+    },
+    {
+      "id": "I-06",
+      "status": "conforming",
+      "checked_on": "2026-12-27",
+      "evidence": [
+        { "kind": "screen", "summary": "フォームと有効なプラグインの連携設定を確認し、外部への送信が承認記録にある1件（顧客管理表への転記）だけであることを照合した。" }
+      ]
+    },
+    {
+      "id": "I-07",
+      "status": "conforming",
+      "checked_on": "2026-12-28",
+      "evidence": [
+        { "kind": "record", "summary": "本体・フォーム部品の更新担当と、直近3か月の更新履歴を確認した。サポート切れの部品と未適用の重要な更新はない。" }
+      ]
+    },
+    {
+      "id": "I-08",
+      "status": "conforming",
+      "checked_on": "2026-12-28",
+      "evidence": [
+        { "kind": "test", "summary": "管理者の許可を得て架空の問い合わせを1件送り、指定した宛先だけに届いたことを確認した。" },
+        { "kind": "procedure", "summary": "誤送信時に、誰がフォームを止め、誰に連絡するかを定めた手順書（1ページ）を確認した。" }
+      ]
+    }
+  ],
+  "statement": {
+    "conformity": true,
+    "first_party": true,
+    "withdraw_on_change": true
+  },
+  "issued_on": "2026-12-28",
+  "valid_until": "2027-03-27",
+  "signatory": {
+    "name": "見本 太郎（架空）",
+    "title": "情報管理責任者"
+  },
+  "assistant": {
+    "tool": "Claude",
+    "skill": "aqsc-self-declaration 0.1"
+  }
+}

@@ -1,0 +1,68 @@
+name: 自己適合宣言の登録
+
+# 登録の申請（Issue）を受けて、決まった手順で検証し、通れば登録簿に書く。
+# Issueの本文は申請者が書いた文字列なので、環境変数で渡し、シェルには展開しない。
+on:
+  issues:
+    types: [opened, edited, reopened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: registry
+  cancel-in-progress: false
+
+jobs:
+  register:
+    if: >-
+      github.event.issue.state == 'open' &&
+      !github.event.issue.pull_request &&
+      (contains(github.event.issue.labels.*.name, 'registration') || startsWith(github.event.issue.title, '[登録]')) &&
+      (github.event_name == 'issues' ||
+       (github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/recheck')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+
+      - name: 検証して登録簿に書く
+        id: register
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+        run: node tools/register.mjs
+
+      - name: 登録簿を保存する
+        if: steps.register.outputs.result == 'pass'
+        env:
+          HOST: ${{ steps.register.outputs.host }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "aqsc-registry"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "登録: ${HOST} (#${ISSUE_NUMBER})"
+            git push || (git pull --rebase && git push)
+          fi
+
+      - name: 結果を返信する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT: ${{ steps.register.outputs.result }}
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$COMMENT_FILE"
+          if [ "$RESULT" = "pass" ]; then
+            gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
+          fi

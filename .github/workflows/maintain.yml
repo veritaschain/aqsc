@@ -1,0 +1,37 @@
+name: 登録簿の毎日の確認
+
+# 期限切れ、宣言ファイルの撤去・変更を、登録状態とバナーに反映する。
+on:
+  schedule:
+    - cron: '17 18 * * *' # 毎日 03:17（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registry
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: 確認する
+        run: node tools/maintain.mjs
+      - name: 登録簿を保存する
+        run: |
+          git config user.name "aqsc-registry"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "登録簿の確認: $(date -u +%Y-%m-%d)"
+            git push || (git pull --rebase && git push)
+          fi

@@ -1,0 +1,100 @@
+# AQSC — AIMQL Security Check
+
+問い合わせフォームと、業務での生成AI利用について、情報の扱いを項目ごとに確かめるための基準です。AI MQL合同会社が策定し、第三者審査に使っています（https://ai-mql.com/aqsc ）。
+
+このリポジトリには次のものがあります。
+
+| | 内容 |
+|---|---|
+| [`criteria/`](criteria/) | 基準 第1.0版。[AQSC-I Webフォーム（8項目）](criteria/aqsc-i-1.0.md)、[AQSC-II 生成AI利用（7項目）](criteria/aqsc-ii-1.0.md)、[機械可読の形式](criteria/aqsc-1.0.json) |
+| [`self-declaration/`](self-declaration/) | 自己適合宣言の[規程](self-declaration/RULES.md)、宣言ファイルの[書式](self-declaration/declaration.schema.json)と[見本](self-declaration/examples/aqsc-declaration.example.json) |
+| [`skills/aqsc-self-declaration/`](skills/aqsc-self-declaration/SKILL.md) | Claude に自己点検の進行と記録を任せるためのスキル |
+| [`tools/`](tools/) | 登録簿が使う検証の手順そのもの。手元でも同じ検証を実行できます |
+| [`registry/`](registry/) | 自己適合宣言の登録簿 |
+
+## 二つの区分
+
+AQSCへの適合を示す方法は二つあり、表示も照会先も別です。
+
+- **自己適合宣言**（このリポジトリ）　運営者が自分で点検し、自分の責任で適合を表明します。無料。機械検証を通れば、申請したその日に登録されます。AI MQL合同会社は内容を審査しません。
+- **第三者審査**（https://ai-mql.com/aqsc ）　AI MQL合同会社の審査員が設定・記録・実演を確認し、別の担当者が判定します。1区分・1対象 税込50,000円。
+
+自己適合宣言は、審査でも認証でもありません。違いは[規程の第1条](self-declaration/RULES.md#1-位置づけ)にまとめています。https://ai-mql.com/aqsc/self-check の無料セルフチェック（5問）とも別のものです。
+
+## 自社のフォームを自己点検して登録する
+
+対象は AQSC-I（一般的な問い合わせフォーム、1サイト・1フォーム）です。
+
+### 1. Claude で点検する
+
+Claude に、次のように頼みます。
+
+```text
+https://raw.githubusercontent.com/veritaschain/aqsc/main/skills/aqsc-self-declaration/SKILL.md を読んで、
+その手順どおりに当社の問い合わせフォーム（https://……）の自己点検を進めてください。
+```
+
+`skills/aqsc-self-declaration` フォルダをスキルとして追加して使うこともできます。
+
+Claude は8項目を一つずつ聞き、あなたが確かめた内容を記録します。全項目が適合のときだけ、宣言ファイル `aqsc-declaration.json` ができます。足りない項目があれば、直すことの一覧が出ます。
+
+Claude は進行と記録の係で、判定者ではありません。パスワード、認証コード、実在の顧客情報、宛先のアドレス一覧は渡さないでください。
+
+### 2. 宣言ファイルを置く
+
+フォームと同じホストの、次の場所に置きます。
+
+```text
+https://（フォームのホスト名）/.well-known/aqsc-declaration.json
+```
+
+### 3. 登録を申請する
+
+[登録の申請](https://github.com/veritaschain/aqsc/issues/new?template=register.yml)にフォームのURLを書いて送ります。数分で機械検証が走り、通ればその場で登録番号とバナーのコードが返ります。通らなかった場合は、直す点が返ります。
+
+登録簿が外から確かめるのは次の5点です。それ以外の項目は、運営者の宣言によります。
+
+1. 対象のホストに宣言ファイルが置かれている
+2. 宣言の書式と日付が規程どおりで、8項目すべてが適合として宣言されている
+3. フォームのページがHTTPSで開く
+4. ページのHTMLに書かれたフォームの送信先がすべてHTTPSである
+5. 利用目的の案内のページがHTTPSで開く
+
+有効期間は宣言日を含めて90日です。
+
+### 手元で確かめる
+
+Node.js 22 以上があれば、登録簿と同じ検証を手元で実行できます。追加のパッケージは要りません。
+
+```sh
+node tools/verify.mjs --file ./aqsc-declaration.json        # 公開前：書式と日付
+node tools/verify.mjs https://www.example.co.jp/contact/     # 公開後：登録と同じ検証
+```
+
+## 合否の決め方
+
+登録の可否は [`tools/lib/checks.mjs`](tools/lib/checks.mjs) に書いた決まった手順だけで決まります。同じ入力には同じ結果を返すので、誰でも再実行して確かめられます。AIの判断は合否に使いません。AIが関わるのは、運営者の点検の進行と記録だけです。
+
+## 運営と開示
+
+- 基準の策定、登録簿の運営　AI MQL合同会社（https://ai-mql.com ）
+- 掲載場所　VeritasChain Standards Organization（VSO）のGitHub
+
+VSOは掲載場所を提供しているだけで、基準の策定にも個々の登録にも関与しません。AI MQL合同会社とVSOは代表者が同じで、独立した関係ではありません。
+
+AQSCは民間の基準です。公的な認定、ISO認証、法令適合の保証ではありません。
+
+## ライセンス
+
+- 基準と文書（`criteria/`、`self-declaration/`、`skills/`、各 `README`）　[CC BY 4.0](LICENSE-docs.md)
+- プログラム（`tools/`、`.github/`）　[Apache License 2.0](LICENSE)
+- 「AQSC」「AIMQL Security Check」の名称、バナーの表示は、どちらのライセンスの対象にも含みません。使い方は[規程](self-declaration/RULES.md)と https://ai-mql.com/aqsc/policy によります。
+
+## 連絡先
+
+- 事実と違う宣言、バナーの不正使用の連絡　このリポジトリのIssue、または info@ai-mql.com
+- 第三者審査の相談　https://ai-mql.com/aqsc
+
+---
+
+**English summary.** AQSC (AIMQL Security Check) is a private set of criteria by AI MQL LLC for how a contact form (AQSC-I, 8 criteria) and business use of generative AI (AQSC-II, 7 criteria) handle information. This repository publishes the criteria (v1.0) and runs a free **self-declaration** registry for AQSC-I: an operator checks its own form, publishes a declaration at `/.well-known/aqsc-declaration.json`, and files a registration issue; a deterministic script verifies what can be observed from outside and registers it the same day. A self-declaration is a first-party statement. It is not a review, certification or assurance by AI MQL. Third-party reviews are offered separately at https://ai-mql.com/aqsc.
