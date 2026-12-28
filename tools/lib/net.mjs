@@ -10,7 +10,7 @@ import dns from 'node:dns';
 import net from 'node:net';
 import zlib from 'node:zlib';
 
-export const USER_AGENT = 'aqsc-registry/0.1 (+https://github.com/veritaschain/aqsc)';
+export const USER_AGENT = 'aqsc-registry/0.2 (+https://github.com/veritaschain/aqsc)';
 
 const BLOCKED_SUFFIXES = ['.localhost', '.local', '.internal', '.intranet', '.lan', '.home', '.corp', '.invalid', '.test', '.onion', '.arpa'];
 

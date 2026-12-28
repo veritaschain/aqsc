@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/veritaschain/aqsc/main/self-declaration/declaration.schema.json",
-  "title": "AQSC 自己適合宣言（規程 0.1）",
+  "title": "AQSC 自己適合宣言（規程 0.2）",
   "description": "運営者が自らの責任で公開する宣言。対象フォームと同じホストの /.well-known/aqsc-declaration.json に置く。全文が公開されるので、宛先・氏名一覧・内部のホスト名・認証情報を書かない。",
   "type": "object",
   "additionalProperties": false,
@@ -21,14 +21,14 @@
   "properties": {
     "aqsc_declaration": {
       "description": "自己適合宣言 規程の版。",
-      "const": "0.1"
+      "const": "0.2"
     },
     "type": {
       "description": "第三者審査ではなく自己適合宣言であること。",
       "const": "self-declaration"
     },
     "category": {
-      "description": "規程 0.1 が扱う区分は AQSC-I のみ。",
+      "description": "規程 0.2 が扱う区分は AQSC-I のみ。",
       "const": "AQSC-I"
     },
     "criteria_version": {
@@ -38,7 +38,10 @@
       "description": "宣言する運営者。登録簿は法人の実在や名称を確認しない。",
       "type": "object",
       "additionalProperties": false,
-      "required": ["legal_name", "contact"],
+      "required": [
+        "legal_name",
+        "contact"
+      ],
       "properties": {
         "legal_name": {
           "type": "string",
@@ -64,7 +67,10 @@
       "description": "宣言の対象。1サイト・1フォーム。",
       "type": "object",
       "additionalProperties": false,
-      "required": ["form_url", "purpose_notice_url"],
+      "required": [
+        "form_url",
+        "purpose_notice_url"
+      ],
       "properties": {
         "form_url": {
           "description": "フォームが表示されるページの最終的なURL（転送後のURL）。",
@@ -93,10 +99,24 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "status", "checked_on", "evidence"],
+        "required": [
+          "id",
+          "status",
+          "checked_on",
+          "evidence"
+        ],
         "properties": {
           "id": {
-            "enum": ["I-01", "I-02", "I-03", "I-04", "I-05", "I-06", "I-07", "I-08"]
+            "enum": [
+              "I-01",
+              "I-02",
+              "I-03",
+              "I-04",
+              "I-05",
+              "I-06",
+              "I-07",
+              "I-08"
+            ]
           },
           "status": {
             "description": "不適合または未確認の項目が一つでもあれば、宣言を作らない。",
@@ -107,18 +127,29 @@
             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
           },
           "evidence": {
-            "description": "運営者の手元に残した証跡の目録。原本は公開しない。",
+            "description": "運営者の手元に残した証跡の目録。原本は公開しない。1件ごとに、保管するファイルのSHA-256を書く。",
             "type": "array",
             "minItems": 1,
             "maxItems": 10,
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["kind", "summary"],
+              "required": [
+                "kind",
+                "summary",
+                "sha256"
+              ],
               "properties": {
                 "kind": {
                   "description": "observation=公開ページの観測 / screen=設定画面の確認 / record=記録・台帳 / test=テストの実施 / procedure=手順書 / interview=担当者への確認",
-                  "enum": ["observation", "screen", "record", "test", "procedure", "interview"]
+                  "enum": [
+                    "observation",
+                    "screen",
+                    "record",
+                    "test",
+                    "procedure",
+                    "interview"
+                  ]
                 },
                 "summary": {
                   "description": "何を見て、何を確かめたか。公開される。",
@@ -128,7 +159,7 @@
                   "pattern": "^[^\\u0000-\\u001F\\u007F<>]+$"
                 },
                 "sha256": {
-                  "description": "手元の証跡ファイルのSHA-256。任意。後日、同じ証跡であることを示すために使う。",
+                  "description": "保管する証跡ファイルのSHA-256（小文字の16進64桁）。必須。後日、原本がこのときのものであることを照合するために使う。登録簿は原本を見ない。",
                   "type": "string",
                   "pattern": "^[0-9a-f]{64}$"
                 }
@@ -142,7 +173,11 @@
       "description": "宣言の本体。三つとも true でなければ登録されない。",
       "type": "object",
       "additionalProperties": false,
-      "required": ["conformity", "first_party", "withdraw_on_change"],
+      "required": [
+        "conformity",
+        "first_party",
+        "withdraw_on_change"
+      ],
       "properties": {
         "conformity": {
           "description": "対象が AQSC-I 第1.0版の全8項目を満たすことを、運営者の責任で宣言する。",
@@ -172,7 +207,10 @@
       "description": "宣言に責任を持つ人。公開される。",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "title"],
+      "required": [
+        "name",
+        "title"
+      ],
       "properties": {
         "name": {
           "type": "string",

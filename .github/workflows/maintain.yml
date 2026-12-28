@@ -1,6 +1,7 @@
 name: 登録簿の毎日の確認
 
 # 期限切れ、宣言ファイルの撤去・変更を、登録状態とバナーに反映する。
+# 状態が変わったときは出来事の記録を追記し、公開の透明性ログに固定する。
 on:
   schedule:
     - cron: '17 18 * * *' # 毎日 03:17（日本時間）
@@ -8,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 concurrency:
   group: registry
@@ -17,13 +20,36 @@ jobs:
   maintain:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      AQSC_RUN_DIR: ${{ runner.temp }}/aqsc
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
+
+      - name: 公開リポジトリかどうかを確かめる
+        id: repo
+        run: echo "visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" >> "$GITHUB_OUTPUT"
+
       - name: 確認する
+        id: maintain
         run: node tools/maintain.mjs
+
+      - name: 記録を公開の透明性ログに固定する
+        id: attest
+        if: steps.maintain.outputs.events != '0' && steps.repo.outputs.visibility == 'public'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/aqsc/subjects.txt
+
+      - name: 証明を記録に添える
+        if: steps.attest.outcome == 'success'
+        env:
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: node tools/attach-bundle.mjs
+
       - name: 登録簿を保存する
         run: |
           git config user.name "aqsc-registry"
@@ -35,3 +61,8 @@ jobs:
             git commit -m "登録簿の確認: $(date -u +%Y-%m-%d)"
             git push || (git pull --rebase && git push)
           fi
+
+      # 記録の鎖と登録簿が食い違っていたら、ここで失敗にして運営に知らせる（手で書き換えられた疑い）。
+      # 期限切れなどの反映は止めないよう、保存のあとに点検する。
+      - name: 登録簿を点検する
+        run: node tools/audit.mjs

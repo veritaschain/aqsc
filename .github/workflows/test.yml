@@ -3,7 +3,6 @@ name: テスト
 on:
   push:
     branches: [main]
-    paths-ignore: ['registry/**']
   pull_request:
 
 permissions:
@@ -19,3 +18,5 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      # 登録簿が手で書き換えられていないか（記録の鎖と食い違っていないか）
+      - run: node tools/audit.mjs

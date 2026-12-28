@@ -10,7 +10,7 @@
 | [`self-declaration/`](self-declaration/) | 自己適合宣言の[規程](self-declaration/RULES.md)、宣言ファイルの[書式](self-declaration/declaration.schema.json)と[見本](self-declaration/examples/aqsc-declaration.example.json) |
 | [`skills/aqsc-self-declaration/`](skills/aqsc-self-declaration/SKILL.md) | Claude に自己点検の進行と記録を任せるためのスキル |
 | [`tools/`](tools/) | 登録簿が使う検証の手順そのもの。手元でも同じ検証を実行できます |
-| [`registry/`](registry/) | 自己適合宣言の登録簿 |
+| [`registry/`](registry/) | 自己適合宣言の登録簿と、出来事の記録。記録は公開の透明性ログに固定します |
 
 ## 二つの区分
 
@@ -36,7 +36,7 @@ https://raw.githubusercontent.com/veritaschain/aqsc/main/skills/aqsc-self-declar
 
 `skills/aqsc-self-declaration` フォルダをスキルとして追加して使うこともできます。
 
-Claude は8項目を一つずつ聞き、あなたが確かめた内容を記録します。全項目が適合のときだけ、宣言ファイル `aqsc-declaration.json` ができます。足りない項目があれば、直すことの一覧が出ます。
+Claude は8項目を一つずつ聞き、あなたが確かめた内容を記録します。証跡は1件ごとにファイルで残し、そのSHA-256を宣言ファイルに書きます（原本は手元に置き、公開しません）。全項目が適合のときだけ、宣言ファイル `aqsc-declaration.json` ができます。足りない項目があれば、直すことの一覧が出ます。
 
 Claude は進行と記録の係で、判定者ではありません。パスワード、認証コード、実在の顧客情報、宛先のアドレス一覧は渡さないでください。
 
@@ -67,13 +67,27 @@ https://（フォームのホスト名）/.well-known/aqsc-declaration.json
 Node.js 22 以上があれば、登録簿と同じ検証を手元で実行できます。追加のパッケージは要りません。
 
 ```sh
+node tools/hash.mjs ./証跡/*                                 # 証跡ファイルのSHA-256
 node tools/verify.mjs --file ./aqsc-declaration.json        # 公開前：書式と日付
 node tools/verify.mjs https://www.example.co.jp/contact/     # 公開後：登録と同じ検証
+node tools/audit.mjs --verify                                # 登録簿の記録が書き換えられていないか
 ```
 
 ## 合否の決め方
 
 登録の可否は [`tools/lib/checks.mjs`](tools/lib/checks.mjs) に書いた決まった手順だけで決まります。同じ入力には同じ結果を返すので、誰でも再実行して確かめられます。AIの判断は合否に使いません。AIが関わるのは、運営者の点検の進行と記録だけです。
+
+## 記録を書き換えられないようにする仕組み
+
+基準を作った会社が登録簿も運営しているので、「運営者があとから登録簿を書き換えていない」ことを、運営者を信用せずに確かめられるようにしています。
+
+- 登録・停止・再開・取り下げ・期限切れ・抹消は、出来事ごとに1件の記録として追記します。各記録は直前の記録のSHA-256を持ちます。
+- 記録を追記するたびに、GitHub Actions がそのSHA-256に署名し、Sigstore の公開の透明性ログに載せます。このログは運営者には書き換えられません。署名には、どのコミットの手順が作った記録かが含まれます。
+- 運営による停止・抹消も同じ仕組みを通り、操作した人と理由の区分が残ります。
+
+確かめ方は[登録簿の説明](registry/README.md#自分で確かめる)にあります。
+
+この仕組みが示すのは、記録の出どころと、書き換えがないことです。宣言の内容が事実であることは示しません。「ブロックチェーンで証明された適合」のような意味はありません。
 
 ## 運営と開示
 
@@ -97,4 +111,4 @@ AQSCは民間の基準です。公的な認定、ISO認証、法令適合の保�
 
 ---
 
-**English summary.** AQSC (AIMQL Security Check) is a private set of criteria by AI MQL LLC for how a contact form (AQSC-I, 8 criteria) and business use of generative AI (AQSC-II, 7 criteria) handle information. This repository publishes the criteria (v1.0) and runs a free **self-declaration** registry for AQSC-I: an operator checks its own form, publishes a declaration at `/.well-known/aqsc-declaration.json`, and files a registration issue; a deterministic script verifies what can be observed from outside and registers it the same day. A self-declaration is a first-party statement. It is not a review, certification or assurance by AI MQL. Third-party reviews are offered separately at https://ai-mql.com/aqsc.
+**English summary.** AQSC (AIMQL Security Check) is a private set of criteria by AI MQL LLC for how a contact form (AQSC-I, 8 criteria) and business use of generative AI (AQSC-II, 7 criteria) handle information. This repository publishes the criteria (v1.0) and runs a free **self-declaration** registry for AQSC-I: an operator checks its own form, publishes a declaration at `/.well-known/aqsc-declaration.json`, and files a registration issue; a deterministic script verifies what can be observed from outside and registers it the same day. Each registry event is hash-chained and attested to the public Sigstore transparency log, so the operator cannot quietly rewrite the registry; this shows where a record came from and that it has not changed, not that a declaration is true. A self-declaration is a first-party statement. It is not a review, certification or assurance by AI MQL. Third-party reviews are offered separately at https://ai-mql.com/aqsc.

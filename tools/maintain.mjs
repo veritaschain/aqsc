@@ -3,6 +3,7 @@
 // .github/workflows/maintain.yml から呼ばれる。
 import { pathToFileURL } from 'node:url';
 import { addDays, formatDate, parseDate, sha256 } from './lib/checks.mjs';
+import { appendEvent, writeRunFiles } from './lib/events.mjs';
 import { transport as liveTransport } from './lib/net.mjs';
 import { readEntries, writeEntry, writeIndex } from './lib/registry.mjs';
 
@@ -24,9 +25,15 @@ export async function maintain({ now = Date.now(), transport = liveTransport } =
       }
       entry.last_checked_at = new Date(now).toISOString();
     }
-    writeEntry(entry); // バナーも作り直す
     const after = `${entry.status}/${entry.status_reason || ''}`;
-    if (before !== after) changes.push(`${entry.host}: ${before} → ${after}`);
+    if (before !== after) {
+      // 状態が変わったら、出来事として追記する。
+      const event = { expired: 'expired', withdrawn: 'withdrawn', suspended: 'suspended', active: 'reactivated' }[entry.status];
+      const made = appendEvent({ id: entry.id, host: entry.host, event, reason: entry.status_reason, at: now });
+      entry.log = { ...entry.log, head: { seq: made.seq, event: made.event, sha256: made.sha256 }, attested: false };
+      changes.push(`${entry.host}: ${before} → ${after}`);
+    }
+    writeEntry(entry); // バナーも作り直す
   }
   writeIndex({ now }); // 一覧の checked_at が、最後に確認した時刻になる
   return changes;
@@ -67,5 +74,6 @@ function unreachable(entry, today) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const changes = await maintain();
+  writeRunFiles();
   console.log(changes.length ? changes.join('\n') : '変更なし');
 }

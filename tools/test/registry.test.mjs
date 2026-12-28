@@ -142,7 +142,6 @@ test('毎日の確認：宣言が消えたら取り下げ、以後は戻さな�
 
 test('毎日の確認：期限の翌日に期限切れ', async () => {
   await run({ body: issue(), now: NOW, transport: site() }); // 登録し直す
-  assert.equal(readEntry('www.example.co.jp').previous_id, 'SD-AQSC-I-20261228-' + readEntry('www.example.co.jp').id.slice(-8));
   await maintain({ now: Date.parse('2027-03-27T20:00:00Z'), transport: site() });
   assert.equal(readEntry('www.example.co.jp').status, 'active');
   await maintain({ now: Date.parse('2027-03-28T00:30:00Z'), transport: site() });

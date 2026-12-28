@@ -6,6 +6,7 @@ import { checkHostname } from './net.mjs';
 
 export const REPOSITORY = process.env.GITHUB_REPOSITORY || 'veritaschain/aqsc';
 const root = process.env.AQSC_REGISTRY_DIR || fileURLToPath(new URL('../../registry/', import.meta.url));
+export const registryRoot = root;
 const declarationsDir = path.join(root, 'declarations');
 const badgesDir = path.join(root, 'badges');
 

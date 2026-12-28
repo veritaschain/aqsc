@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import { assertSupported, validate } from './schema.mjs';
 import { parsePublicUrl, transport as liveTransport } from './net.mjs';
 
-export const RULES_VERSION = '0.1';
+export const RULES_VERSION = '0.2';
+// 中身のないファイルのSHA-256。証跡のハッシュ値としては受け付けない。
+export const EMPTY_SHA256 = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
 export const WELL_KNOWN_PATH = '/.well-known/aqsc-declaration.json';
 export const VALID_DAYS = 90; // 宣言日を含む
 export const FRESH_DAYS = 7; // 宣言日から登録までの日数
@@ -66,6 +68,7 @@ export function checkDeclaration(declaration, { now = Date.now(), formUrl } = {}
     if (count !== 1) errors.push(`items: ${id} がちょうど1件必要です（${count}件）`);
   }
   for (const item of declaration.items) {
+    if (item.evidence.some(evidence => evidence.sha256 === EMPTY_SHA256)) errors.push(`items ${item.id}: 中身のないファイルのハッシュ値が入っています。証跡のファイルから計算し直してください`);
     const checked = parseDate(item.checked_on);
     if (!checked) errors.push(`items ${item.id}: checked_on が実在する日付ではありません`);
     else if (issued) {
@@ -266,7 +269,7 @@ export async function verify(formUrlInput, { transport = liveTransport, now = Da
     const insecure = forms.targets.filter(target => target.unreadable || (target.protocol && target.protocol !== 'https:'));
     if (forms.count === 0) {
       checks.push(gate('M-04', 'I-01', 'フォームの送信先がHTTPS', 'fail', 'ページのHTMLにフォームが見つかりません'));
-      errors.push('I-01: ページのHTMLにフォームが見つかりません。外部サービスの埋め込みや、表示後にスクリプトで組み立てるフォームは、規程0.1の機械検証では扱えません');
+      errors.push('I-01: ページのHTMLにフォームが見つかりません。外部サービスの埋め込みや、表示後にスクリプトで組み立てるフォームは、規程0.2の機械検証では扱えません');
     } else if (insecure.length) {
       const list = insecure.map(target => target.url || target.raw).join(' , ');
       checks.push(gate('M-04', 'I-01', 'フォームの送信先がHTTPS', 'fail', `HTTPSではない送信先: ${list}`));
@@ -323,7 +326,27 @@ export async function verify(formUrlInput, { transport = liveTransport, now = Da
 
   if (errors.length) return fail(errors, { host, declarationUrl });
 
-  const issuedOn = declaration.issued_on;
+  // 登録の時点で確定し、あとから変わらない事実。出来事の記録（registered）にそのまま入る。
+  const registration = {
+    tier: 'self-declaration',
+    category: 'AQSC-I',
+    criteria_version: declaration.criteria_version,
+    rules_version: RULES_VERSION,
+    form_url: formUrl.href,
+    declarant: {
+      legal_name: declaration.declarant.legal_name,
+      ...(declaration.declarant.corporate_number ? { corporate_number: declaration.declarant.corporate_number } : {}),
+      verified: false
+    },
+    issued_on: declaration.issued_on,
+    valid_until: declaration.valid_until,
+    declaration: { url: declarationUrl, sha256: sha256(raw) },
+    evidence_files: declaration.items.reduce((count, item) => count + item.evidence.length, 0),
+    machine_checks: checks,
+    declared_only: DECLARED_ONLY,
+    notes
+  };
+  const { tier, ...facts } = registration;
   return {
     ok: true,
     errors: [],
@@ -333,29 +356,16 @@ export async function verify(formUrlInput, { transport = liveTransport, now = Da
     declarationUrl,
     declaration,
     declarationSha256: sha256(raw),
+    registration,
     entry: {
-      id: declarationId(host, issuedOn),
-      tier: 'self-declaration',
+      id: declarationId(host, declaration.issued_on),
+      tier,
       notice: '運営者による自己適合宣言です。AI MQL合同会社による審査・判定・保証ではありません。',
-      category: 'AQSC-I',
-      criteria_version: declaration.criteria_version,
-      rules_version: RULES_VERSION,
       host,
-      form_url: formUrl.href,
-      declarant: {
-        legal_name: declaration.declarant.legal_name,
-        ...(declaration.declarant.corporate_number ? { corporate_number: declaration.declarant.corporate_number } : {}),
-        verified: false
-      },
-      issued_on: issuedOn,
-      valid_until: declaration.valid_until,
+      ...facts,
       status: 'active',
-      declaration: { url: declarationUrl, sha256: sha256(raw) },
       registered_at: new Date(now).toISOString(),
-      last_checked_at: new Date(now).toISOString(),
-      machine_checks: checks,
-      declared_only: DECLARED_ONLY,
-      notes
+      last_checked_at: new Date(now).toISOString()
     }
   };
 }

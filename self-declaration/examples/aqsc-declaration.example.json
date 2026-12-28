@@ -1,5 +1,5 @@
 {
-  "aqsc_declaration": "0.1",
+  "aqsc_declaration": "0.2",
   "type": "self-declaration",
   "category": "AQSC-I",
   "criteria_version": "1.0",
@@ -18,8 +18,16 @@
       "status": "conforming",
       "checked_on": "2026-12-28",
       "evidence": [
-        { "kind": "observation", "summary": "公開ページのアドレスが申請どおりで、HTTPSで開くことを確認した。" },
-        { "kind": "screen", "summary": "フォームプラグインの設定画面で、送信先が同じサイトのHTTPSのアドレスであることを確認した。" }
+        {
+          "kind": "observation",
+          "summary": "公開ページのアドレスが申請どおりで、HTTPSで開くことを確認した。",
+          "sha256": "fdd5c32101dce6c0232e07f173632b08ea120f3b9ed7932588813682d996a3bc"
+        },
+        {
+          "kind": "screen",
+          "summary": "フォームプラグインの設定画面で、送信先が同じサイトのHTTPSのアドレスであることを確認した。",
+          "sha256": "191d6bd50b6c4ac19048fb1ba9c11d677b27a2798bc09cc3b46f9bf14549e6dc"
+        }
       ]
     },
     {
@@ -27,8 +35,16 @@
       "status": "conforming",
       "checked_on": "2026-12-28",
       "evidence": [
-        { "kind": "record", "summary": "必須4項目（氏名・会社名・メール・内容）の用途を一覧にし、プライバシーポリシーの利用目的と照合した。" },
-        { "kind": "observation", "summary": "送信ボタンの上に利用目的の案内へのリンクがあることを確認した。" }
+        {
+          "kind": "record",
+          "summary": "必須4項目（氏名・会社名・メール・内容）の用途を一覧にし、プライバシーポリシーの利用目的と照合した。",
+          "sha256": "6c2ff55ab9f6cbdbc2282ebd52d5b0ffb9302a2431270c8b7389d64cf61e1b7b"
+        },
+        {
+          "kind": "observation",
+          "summary": "送信ボタンの上に利用目的の案内へのリンクがあることを確認した。",
+          "sha256": "d94a8ae887c64f430682f555f2a9565afb13ab2df80acf7d95381034552f847c"
+        }
       ]
     },
     {
@@ -36,7 +52,11 @@
       "status": "conforming",
       "checked_on": "2026-12-28",
       "evidence": [
-        { "kind": "screen", "summary": "通知メールの宛先・CC・BCCと、受信側の転送ルールを画面で確認し、承認済みの宛先一覧（2件）と一致した。旧委託先と退職者は含まれない。" }
+        {
+          "kind": "screen",
+          "summary": "通知メールの宛先・CC・BCCと、受信側の転送ルールを画面で確認し、承認済みの宛先一覧（2件）と一致した。旧委託先と退職者は含まれない。",
+          "sha256": "99ed7e6ca892718dd8ab44b5fd8b662fb59a8450ecd25156442513c8ec5ff1d4"
+        }
       ]
     },
     {
@@ -44,8 +64,16 @@
       "status": "conforming",
       "checked_on": "2026-12-27",
       "evidence": [
-        { "kind": "record", "summary": "控えが残る3か所（フォームの履歴、共有受信箱、顧客管理表）ごとに、保存期間と削除担当を定めた一覧を確認した。" },
-        { "kind": "test", "summary": "テスト用の問い合わせ1件を3か所すべてから削除し、手順と実施日を記録した。" }
+        {
+          "kind": "record",
+          "summary": "控えが残る3か所（フォームの履歴、共有受信箱、顧客管理表）ごとに、保存期間と削除担当を定めた一覧を確認した。",
+          "sha256": "1db536777929a038a518a257f36e7689ca7824be91f048189c503cdcabda2aa7"
+        },
+        {
+          "kind": "test",
+          "summary": "テスト用の問い合わせ1件を3か所すべてから削除し、手順と実施日を記録した。",
+          "sha256": "cf7ef1763ffee13f3ed4647cac54deb281cf0c8740488a340e8d1c72eaf7e2fb"
+        }
       ]
     },
     {
@@ -53,8 +81,16 @@
       "status": "conforming",
       "checked_on": "2026-12-27",
       "evidence": [
-        { "kind": "screen", "summary": "管理画面の利用者一覧で、回答を読める権限が担当者3名だけであること、管理者が個別アカウントであることを確認した。" },
-        { "kind": "screen", "summary": "管理者2名の多要素認証が有効であることを、各自の設定画面で確認した。" }
+        {
+          "kind": "screen",
+          "summary": "管理画面の利用者一覧で、回答を読める権限が担当者3名だけであること、管理者が個別アカウントであることを確認した。",
+          "sha256": "5086cb5c8b87312d450eff24b88380d0ec01ff5fa3094e0c299e7dbabf18d835"
+        },
+        {
+          "kind": "screen",
+          "summary": "管理者2名の多要素認証が有効であることを、各自の設定画面で確認した。",
+          "sha256": "613e1e7220c135b004d1d9f821ce18f4f25cfe0d919376da597183ba3dd56cf0"
+        }
       ]
     },
     {
@@ -62,7 +98,11 @@
       "status": "conforming",
       "checked_on": "2026-12-27",
       "evidence": [
-        { "kind": "screen", "summary": "フォームと有効なプラグインの連携設定を確認し、外部への送信が承認記録にある1件（顧客管理表への転記）だけであることを照合した。" }
+        {
+          "kind": "screen",
+          "summary": "フォームと有効なプラグインの連携設定を確認し、外部への送信が承認記録にある1件（顧客管理表への転記）だけであることを照合した。",
+          "sha256": "04a9efbdfd983d14064d2921e910bc165a344738a4a70f71cb6edc33c9efbca7"
+        }
       ]
     },
     {
@@ -70,7 +110,11 @@
       "status": "conforming",
       "checked_on": "2026-12-28",
       "evidence": [
-        { "kind": "record", "summary": "本体・フォーム部品の更新担当と、直近3か月の更新履歴を確認した。サポート切れの部品と未適用の重要な更新はない。" }
+        {
+          "kind": "record",
+          "summary": "本体・フォーム部品の更新担当と、直近3か月の更新履歴を確認した。サポート切れの部品と未適用の重要な更新はない。",
+          "sha256": "7a77052f84d82494b6c1f95cd2802441cc87a68c4524e2c270953cf66ae73291"
+        }
       ]
     },
     {
@@ -78,8 +122,16 @@
       "status": "conforming",
       "checked_on": "2026-12-28",
       "evidence": [
-        { "kind": "test", "summary": "管理者の許可を得て架空の問い合わせを1件送り、指定した宛先だけに届いたことを確認した。" },
-        { "kind": "procedure", "summary": "誤送信時に、誰がフォームを止め、誰に連絡するかを定めた手順書（1ページ）を確認した。" }
+        {
+          "kind": "test",
+          "summary": "管理者の許可を得て架空の問い合わせを1件送り、指定した宛先だけに届いたことを確認した。",
+          "sha256": "1fd1697a7c923589f2991224a7658ef85623f23ff47cba45ee49d7c7e426368a"
+        },
+        {
+          "kind": "procedure",
+          "summary": "誤送信時に、誰がフォームを止め、誰に連絡するかを定めた手順書（1ページ）を確認した。",
+          "sha256": "059a4f892632dc776f1a07d582254eb22d7bc276b03d8b1608d4a046482fd622"
+        }
       ]
     }
   ],
@@ -96,6 +148,6 @@
   },
   "assistant": {
     "tool": "Claude",
-    "skill": "aqsc-self-declaration 0.1"
+    "skill": "aqsc-self-declaration 0.2"
   }
 }

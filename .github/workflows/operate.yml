@@ -1,0 +1,77 @@
+name: 運営による停止・抹消
+
+# 運営（AI MQL合同会社）が登録を止める・戻す・抹消するときは、登録簿を手で書き換えず、必ずここから行う。
+# 誰が、いつ、どの区分の理由で行ったかが出来事の記録に残り、公開の透明性ログに固定される。
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: 対象のホスト名（例 www.example.co.jp）
+        required: true
+        type: string
+      action:
+        description: 操作（suspend 停止 / lift 停止の解除 / revoke 抹消 / allow-reapply 抹消後の再申請を許可）
+        required: true
+        type: choice
+        options: [suspend, lift, revoke, allow-reapply]
+      reason:
+        description: 理由の区分
+        required: true
+        type: choice
+        options: [false_declaration, display_violation, not_own_site, incident, declarant_request, other]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: registry
+  cancel-in-progress: false
+
+jobs:
+  operate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AQSC_RUN_DIR: ${{ runner.temp }}/aqsc
+      GH_TOKEN: ${{ github.token }}
+      HOST: ${{ inputs.host }}
+      ACTION: ${{ inputs.action }}
+      REASON: ${{ inputs.reason }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+
+      - name: 登録簿を点検する
+        run: node tools/audit.mjs
+
+      - name: 公開リポジトリかどうかを確かめる
+        id: repo
+        run: echo "visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" >> "$GITHUB_OUTPUT"
+
+      - name: 操作を記録する
+        run: node tools/operate.mjs
+
+      - name: 記録を公開の透明性ログに固定する
+        id: attest
+        if: steps.repo.outputs.visibility == 'public'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/aqsc/subjects.txt
+
+      - name: 証明を記録に添える
+        if: steps.attest.outcome == 'success'
+        env:
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: node tools/attach-bundle.mjs
+
+      - name: 登録簿を保存する
+        run: |
+          git config user.name "aqsc-registry"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry
+          git commit -m "運営の操作: ${ACTION} ${HOST}"
+          git push || (git pull --rebase && git push)
