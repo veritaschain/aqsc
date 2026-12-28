@@ -29,8 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      AQSC_RUN_DIR: ${{ runner.temp }}/aqsc
-      COMMENT_FILE: ${{ runner.temp }}/comment.md
       ISSUE_NUMBER: ${{ github.event.issue.number }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -38,6 +36,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
+
+      # runner.temp はジョブ全体の env では使えないので、ここで決める。
+      - name: 作業用の場所を決める
+        run: |
+          echo "AQSC_RUN_DIR=$RUNNER_TEMP/aqsc" >> "$GITHUB_ENV"
+          echo "COMMENT_FILE=$RUNNER_TEMP/comment.md" >> "$GITHUB_ENV"
 
       - name: 公開リポジトリかどうかを確かめる
         id: repo
