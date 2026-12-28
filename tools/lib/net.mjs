@@ -9,35 +9,12 @@ import https from 'node:https';
 import dns from 'node:dns';
 import net from 'node:net';
 import zlib from 'node:zlib';
+import { checkHostname, parsePublicUrl } from './core.mjs';
 
 export const USER_AGENT = 'aqsc-registry/0.2 (+https://github.com/veritaschain/aqsc)';
 
-const BLOCKED_SUFFIXES = ['.localhost', '.local', '.internal', '.intranet', '.lan', '.home', '.corp', '.invalid', '.test', '.onion', '.arpa'];
-
-export function checkHostname(hostname) {
-  const host = String(hostname || '').toLowerCase();
-  if (!host || host.length > 253) return 'ホスト名が空か、長すぎます';
-  if (net.isIP(host) || host.startsWith('[')) return 'IPアドレスは指定できません';
-  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(host)) return 'ホスト名の書式が正しくありません';
-  if (BLOCKED_SUFFIXES.some(suffix => host.endsWith(suffix))) return '公開されていない名前は指定できません';
-  return null;
-}
-
-export function parsePublicUrl(input, { allowHttp = false } = {}) {
-  let url;
-  try {
-    url = new URL(String(input).trim());
-  } catch {
-    throw new Error('URLとして読めません');
-  }
-  if (url.protocol !== 'https:' && !(allowHttp && url.protocol === 'http:')) throw new Error('https:// で始まるURLを指定してください');
-  if (url.username || url.password) throw new Error('ユーザー名やパスワードを含むURLは指定できません');
-  if (url.port) throw new Error('ポート番号つきのURLは指定できません');
-  const problem = checkHostname(url.hostname);
-  if (problem) throw new Error(problem);
-  url.hash = '';
-  return url;
-}
+// URLとホスト名の検査は core.mjs にある（Workers などでも同じものを使うため）。
+export { checkHostname, parsePublicUrl };
 
 export function isPublicAddress(address) {
   const family = net.isIP(address);

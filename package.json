@@ -1,6 +1,6 @@
 {
   "name": "aqsc",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "AQSC (AIMQL Security Check) criteria and self-declaration registry",
   "type": "module",
@@ -11,6 +11,7 @@
   "scripts": {
     "test": "node --test \"tools/test/*.test.mjs\"",
     "docs": "node tools/build-docs.mjs",
-    "verify": "node tools/verify.mjs"
+    "verify": "node tools/verify.mjs",
+    "precheck": "node tools/precheck.mjs"
   }
 }

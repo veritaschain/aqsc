@@ -171,7 +171,7 @@ description: 自社の問い合わせフォームを AQSC-I 第1.0版（AIMQL Se
 
 ### 5. 設置と登録を案内する
 
-1. （任意）手元で書式を確かめる：`node tools/verify.mjs --file aqsc-declaration.json`
+1. （任意）手元で書式を確かめる：`node tools/verify.mjs --file aqsc-declaration.json`。置いたあとに、登録と同じ検証がどこまで通るかを見る：`node tools/precheck.mjs （フォームのURL）`
 2. フォームと同じホストの `https://（ホスト名）/.well-known/aqsc-declaration.json` に置く。転送をはさまず、その場所で直接開けること。
 3. https://github.com/veritaschain/aqsc/issues/new?template=register.yml から登録を申請する。数分で機械検証が走り、通ればその場で登録番号とバナーのコードが返ります。
 4. 証跡の原本（ハッシュ値を計算したファイルそのもの）は、有効期限まで手元に保管する。
