@@ -270,6 +270,18 @@ test('点検と証明の検証を、コマンドから実行できる', () => {
   assert.match(failed.stdout, /証明を検証できません（no attestations found）/);
 });
 
+test('自己点検は、本物の登録簿に書かずに登録の記録を作る', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'aqsc-selftest-'));
+  const env = { ...process.env, AQSC_REGISTRY_DIR: path.join(base, 'registry'), AQSC_RUN_DIR: path.join(base, 'run') };
+  const done = spawnSync(process.execPath, [path.join(tools, 'selftest.mjs')], { env, encoding: 'utf8' });
+  assert.equal(done.status, 0, done.stdout + done.stderr);
+  assert.match(fs.readFileSync(path.join(base, 'run', 'subjects.txt'), 'utf8'), /^[0-9a-f]{64}  selftest\/SD-AQSC-I-\d{8}-[0-9a-f]{8}\/0001-registered\.json\n$/);
+  assert.equal(fs.readdirSync(path.join(base, 'registry', 'events')).length, 1);
+  // 置き場所を指定しなければ動かない
+  const { AQSC_REGISTRY_DIR, ...bare } = env;
+  assert.equal(spawnSync(process.execPath, [path.join(tools, 'selftest.mjs')], { env: bare, encoding: 'utf8' }).status, 2);
+});
+
 test('証跡のハッシュ値を出す道具', () => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'aqsc-evidence-'));
   const file = path.join(folder, '宛先一覧の照合.png');

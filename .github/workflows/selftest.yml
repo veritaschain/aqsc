@@ -1,0 +1,66 @@
+name: 透明性ログへの固定の自己点検
+
+# 登録から透明性ログへの固定、証明の検証までを通しで確かめる。本物の登録簿には何も書かない。
+# 架空の登録の記録を一時フォルダに作り、そのハッシュ値だけを公開の透明性ログに固定する。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+
+      - name: 作業用の場所を決める
+        run: |
+          echo "AQSC_RUN_DIR=$RUNNER_TEMP/aqsc" >> "$GITHUB_ENV"
+          echo "AQSC_REGISTRY_DIR=$RUNNER_TEMP/selftest-registry" >> "$GITHUB_ENV"
+
+      - name: 架空の登録を一時フォルダに作る
+        run: node tools/selftest.mjs
+
+      - name: 記録を公開の透明性ログに固定する
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/aqsc/subjects.txt
+
+      - name: 証明を記録に添える
+        env:
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: node tools/attach-bundle.mjs
+
+      - name: 鎖と証明を検証する
+        run: node tools/audit.mjs --verify
+
+      - name: 1バイトでも変えた記録は検証に通らないことを確かめる
+        run: |
+          event="$(find "$AQSC_REGISTRY_DIR/events" -name '0001-registered.json' | head -1)"
+          cp "$event" "$RUNNER_TEMP/tampered.json"
+          printf ' ' >> "$RUNNER_TEMP/tampered.json"
+          if gh attestation verify "$RUNNER_TEMP/tampered.json" --repo "$GITHUB_REPOSITORY" --signer-repo "$GITHUB_REPOSITORY" --bundle "${event%.json}.sigstore.json"; then
+            echo "書き換えた記録が検証を通ってしまいました" >&2
+            exit 1
+          fi
+          echo "書き換えた記録は、期待どおり検証に通りませんでした"
+
+      - name: 透明性ログに載った内容を表示する
+        env:
+          ATTESTATION_URL: ${{ steps.attest.outputs.attestation-url }}
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          echo "attestation: $ATTESTATION_URL"
+          echo "subjects:"; cat "$AQSC_RUN_DIR/subjects.txt"
+          echo "log entries:"; jq -c '.verificationMaterial.tlogEntries[]? | {logIndex, integratedTime, kind: .kindVersion.kind}' "$BUNDLE_PATH"
+          echo "statement:"; jq -r '.dsseEnvelope.payload' "$BUNDLE_PATH" | base64 -d | jq -c '{subject, predicateType, workflow: .predicate.buildDefinition.externalParameters.workflow, event: .predicate.buildDefinition.internalParameters.github.event_name}'
