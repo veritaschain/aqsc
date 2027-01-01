@@ -84,7 +84,7 @@ node tools/audit.mjs --verify                                # 登録簿の記�
 
 ### API と MCP から使う
 
-同じ検証と基準を、HTTP の API と、MCP（Claude などのAIから使う接続）でも使えるようにしています。基準の参照、登録前チェック、宣言ファイルの確認、登録簿の照会ができます。コードと使い方は [`api/`](api/README.md) にあります。公開先は準備中です。
+同じ検証と基準を、HTTP の API と、MCP（Claude などのAIから使う接続）でも使えるようにしています。基準の参照、登録前チェック、宣言ファイルの確認、登録簿の照会ができます。公開先は `https://aqsc.ai-mql.com` です（MCP は `/mcp`、API は `/api/v1`）。コードと使い方は [`api/`](api/README.md) にあります。
 
 ## 合否の決め方
 

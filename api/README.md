@@ -2,7 +2,7 @@
 
 AQSC（AIMQL Security Check）を、プログラムとAIから使うための窓口です。Cloudflare Workers で動きます。
 
-- 公開先　`https://aqsc.ai-mql.com`（公開準備中。公開後にこの行を更新します）
+- 公開先　`https://aqsc.ai-mql.com`（2027年1月1日から公開）
 - MCP　`https://aqsc.ai-mql.com/mcp`（Streamable HTTP、サインイン不要）
 - API　`https://aqsc.ai-mql.com/api/v1`（JSON）。仕様は `/openapi.json`
 
