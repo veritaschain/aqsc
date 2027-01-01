@@ -1,0 +1,26 @@
+{
+  "name": "aqsc-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AQSC (AIMQL Security Check) public API and MCP server, for Cloudflare Workers",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "bundle": "esbuild src/worker.mjs --bundle --format=esm --platform=browser --conditions=workerd,worker,browser --target=es2022 --outfile=dist/worker.js --log-level=warning",
+    "deploy": "npm test && wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.177.0"
+  }
+}

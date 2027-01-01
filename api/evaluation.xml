@@ -1,0 +1,12 @@
+<evaluation>
+  <qa_pair><question>AQSCの自己適合宣言で、宣言ファイルを置く場所のパス（ホスト名の後ろ）は何ですか。</question><answer>/.well-known/aqsc-declaration.json</answer></qa_pair>
+  <qa_pair><question>AQSC基準 第1.0版で、生成AIの業務利用を対象とする区分には何項目ありますか。数字だけで答えてください。</question><answer>7</answer></qa_pair>
+  <qa_pair><question>AQSC-I の自己適合宣言は、宣言日を含めて何日間有効ですか。数字だけで答えてください。</question><answer>90</answer></qa_pair>
+  <qa_pair><question>AQSC-I の8項目のうち、外から観測できず宣言だけに基づく項目はいくつありますか。数字だけで答えてください。</question><answer>6</answer></qa_pair>
+  <qa_pair><question>AQSC-I の項目 I-01 の題名（日本語）は何ですか。</question><answer>対象と通信</answer></qa_pair>
+  <qa_pair><question>AQSC-I の審査・宣言の単位は何ですか。基準に書かれたとおりに答えてください。</question><answer>1サイト・1フォーム</answer></qa_pair>
+  <qa_pair><question>自己適合宣言では、各項目の確認日は宣言日の前何日以内でなければなりませんか。数字だけで答えてください。</question><answer>30</answer></qa_pair>
+  <qa_pair><question>自己適合宣言は、宣言日から何日以内に登録する決まりですか。数字だけで答えてください。</question><answer>7</answer></qa_pair>
+  <qa_pair><question>AQSCの基準を定めている事業者（scheme owner）の名称は何ですか。</question><answer>AI MQL合同会社</answer></qa_pair>
+  <qa_pair><question>登録簿と同じ機械検証のうち、フォームの送信先がHTTPSかを確かめる検証の番号は何ですか（M-で始まる番号）。</question><answer>M-04</answer></qa_pair>
+</evaluation>

@@ -1,0 +1,25 @@
+name: API と MCP のテスト
+
+on:
+  push:
+    paths: ['api/**', 'tools/lib/**', 'criteria/**', 'self-declaration/**', '.github/workflows/api-test.yml']
+  pull_request:
+    paths: ['api/**', 'tools/lib/**', 'criteria/**', 'self-declaration/**']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npx wrangler deploy --dry-run --outdir dist/dry

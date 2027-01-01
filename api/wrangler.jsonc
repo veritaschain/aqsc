@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aqsc-api",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  // A pre-check of a page on ai-mql.com must take the same path as an outside visitor,
+  // through the site's own Worker. Without this flag a same-zone fetch() skips it.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "aqsc.ai-mql.com", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
