@@ -77,11 +77,13 @@ node test/live-check.mjs http://127.0.0.1:8787 https://example.co.jp/contact
 git clone https://github.com/veritaschain/aqsc && cd aqsc/api
 npm ci
 npm test
+npx wrangler deployments list --name aqsc-api   # 「見つからない」という結果になることを確かめる。一覧が出たら、ここで止める
 npx wrangler deploy
 node test/live-check.mjs https://aqsc.ai-mql.com https://ai-mql.com/contact
 ```
 
 - 作られるのは、Worker `aqsc-api` と、カスタムドメイン `aqsc.ai-mql.com`（DNSレコードが1件増えます）。どちらも `wrangler.jsonc` に書いてあります
 - サイト本体の Worker（`aimql-aqsc`）とその設定には触れません
-- 同じ名前の Worker がすでにある場合は、公開せずに確認してください
+- 同じ名前の Worker がすでにある場合は、上書きになります。公開せずに確認してください
+- Wrangler がアカウントを尋ねたら、`ai-mql.com` のゾーンがあるアカウント（サイト本体の Worker と同じ）を選びます
 - 公開後、`/health` が `{"ok": true}` を返し、`live-check` が最後まで通れば完了です
