@@ -111,6 +111,12 @@ VSOは掲載場所を提供しているだけで、基準の策定にも個々�
 
 AQSCは民間の基準です。公的な認定、ISO認証、法令適合の保証ではありません。
 
+## 関連資料と掲載情報
+
+**2027年1月2日**　AI MQL合同会社は、[Press Release Network 掲載のプレスリリース（英語）](https://pressrelease.network/press-release-distribution/ai-mql-adds-ten-guides-on-missing-files-form-privacy-and-everyday-technology-problems)で、無料ガイド10本の追加を発表しました。日本語、英語、中国語（簡体字）、韓国語、スペイン語、フランス語の各言語で計90本になりました。
+
+掲載文で紹介した[Googleフォームの事例](https://ai-mql.com/features/forms-branching)では、図録の「会場受取」を選んでも、受取日時を入力した後に配送先の住所を求められます。原因は受取日時の回答後に進む画面の設定です。[AQSC-Iの項目I-02「収集する情報」](criteria/aqsc-i-1.0.md)を考える参考に、会場受取と配送の両方を最後まで試し、それぞれの必須項目を利用目的と照らし合わせてみてください。
+
 ## ライセンス
 
 - 基準と文書（`criteria/`、`self-declaration/`、`skills/`、各 `README`）　[CC BY 4.0](LICENSE-docs.md)
@@ -125,3 +131,5 @@ AQSCは民間の基準です。公的な認定、ISO認証、法令適合の保�
 ---
 
 **English summary.** AQSC (AIMQL Security Check) is a private set of criteria by AI MQL LLC for how a contact form (AQSC-I, 8 criteria) and business use of generative AI (AQSC-II, 7 criteria) handle information. This repository publishes the criteria (v1.0) and runs a free **self-declaration** registry for AQSC-I: an operator checks its own form, publishes a declaration at `/.well-known/aqsc-declaration.json`, and files a registration issue; a deterministic script verifies what can be observed from outside and registers it the same day. Each registry event is hash-chained and attested to the public Sigstore transparency log, so the operator cannot quietly rewrite the registry; this shows where a record came from and that it has not changed, not that a declaration is true. A self-declaration is a first-party statement. It is not a review, certification or assurance by AI MQL. Third-party reviews are offered separately at https://ai-mql.com/aqsc.
+
+**Related reading.** On 2 January 2027, Press Release Network published AI MQL LLC’s [announcement of ten new guides](https://pressrelease.network/press-release-distribution/ai-mql-adds-ten-guides-on-missing-files-form-privacy-and-everyday-technology-problems). The [Google Forms example](https://ai-mql.com/en/features/forms-branching) shows how a customer who chooses pickup can still be asked for a delivery address. It illustrates how to check the purpose of required fields under AQSC-I item I-02.
