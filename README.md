@@ -2,6 +2,10 @@
 
 問い合わせフォームと、業務での生成AI利用について、情報の扱いを項目ごとに確かめるための基準です。AI MQL合同会社が策定し、第三者審査に使っています（https://ai-mql.com/aqsc ）。
 
+> **自己適合宣言の登録状況（2027年1月2日確認）**　現在利用できるのは宣言ファイルの作成と登録前チェックです。登録の一般受付と自己適合宣言用バナーの発行は準備中です。公開リポジトリの閲覧や機械点検で登録が完了することはありません。申請用の Issue や証跡を投稿しないでください。[受付状況](https://ai-mql.com/aqsc/status)と[公開API](https://aqsc.ai-mql.com/api/v1/declaration-kit)の `registration.open` をご確認ください。
+
+[運営体制と利益相反](https://ai-mql.com/aqsc/governance) · [15項目と外部指針の対応](https://ai-mql.com/aqsc/standards-mapping) · [判断例](https://ai-mql.com/aqsc/methodology) · [公開意見募集](https://ai-mql.com/aqsc/public-comment) · [更新履歴](https://ai-mql.com/aqsc/changelog)
+
 このリポジトリには次のものがあります。
 
 | | 内容 |
@@ -16,12 +20,12 @@
 
 AQSCへの適合を示す方法は二つあり、表示も照会先も別です。
 
-- **自己適合宣言**（このリポジトリ）　運営者が自分で点検し、自分の責任で適合を表明します。無料。機械検証を通れば、申請したその日に登録されます。AI MQL合同会社は内容を審査しません。
+- **自己適合宣言**（このリポジトリ）　運営者が自分で点検し、自分の責任で適合を表明します。宣言ファイルは無料で作成できます。登録は準備中です。AI MQL合同会社は内容を審査しません。
 - **第三者審査**（https://ai-mql.com/aqsc ）　AI MQL合同会社の審査員が設定・記録・実演を確認し、別の担当者が判定します。1区分・1対象 税込50,000円。
 
 自己適合宣言は、審査でも認証でもありません。違いは[規程の第1条](self-declaration/RULES.md#1-位置づけ)にまとめています。https://ai-mql.com/aqsc/self-check の無料セルフチェック（5問）とも別のものです。
 
-## 自社のフォームを自己点検して登録する
+## 自社のフォームを点検し、宣言ファイルを作成する
 
 対象は AQSC-I（一般的な問い合わせフォーム、1サイト・1フォーム）です。
 
@@ -40,7 +44,9 @@ Claude は8項目を一つずつ聞き、あなたが確かめた内容を記録
 
 Claude は進行と記録の係で、判定者ではありません。パスワード、認証コード、実在の顧客情報、宛先のアドレス一覧は渡さないでください。
 
-### 2. 宣言ファイルを置く
+### 2. 設置場所の仕様（一般受付の開始後）
+
+現段階では手元での作成・検証までで止めてください。宣言ファイルの公開は不要です。
 
 フォームと同じホストの、次の場所に置きます。
 
@@ -48,9 +54,9 @@ Claude は進行と記録の係で、判定者ではありません。パスワ�
 https://（フォームのホスト名）/.well-known/aqsc-declaration.json
 ```
 
-### 3. 登録を申請する
+### 3. 登録前チェックと申請の違い
 
-[登録の申請](https://github.com/veritaschain/aqsc/issues/new?template=register.yml)にフォームのURLを書いて送ります。数分で機械検証が走り、通ればその場で登録番号とバナーのコードが返ります。通らなかった場合は、直す点が返ります。
+ファイルを置く前でも登録前チェックを実行できます。申請の受付開始日や登録の所要時間は未定です。第三者審査は別の手続きです。
 
 登録簿が外から確かめるのは次の5点です。それ以外の項目は、運営者の宣言によります。
 
@@ -130,6 +136,6 @@ AQSCは民間の基準です。公的な認定、ISO認証、法令適合の保�
 
 ---
 
-**English summary.** AQSC (AIMQL Security Check) is a private set of criteria by AI MQL LLC for how a contact form (AQSC-I, 8 criteria) and business use of generative AI (AQSC-II, 7 criteria) handle information. This repository publishes the criteria (v1.0) and runs a free **self-declaration** registry for AQSC-I: an operator checks its own form, publishes a declaration at `/.well-known/aqsc-declaration.json`, and files a registration issue; a deterministic script verifies what can be observed from outside and registers it the same day. Each registry event is hash-chained and attested to the public Sigstore transparency log, so the operator cannot quietly rewrite the registry; this shows where a record came from and that it has not changed, not that a declaration is true. A self-declaration is a first-party statement. It is not a review, certification or assurance by AI MQL. Third-party reviews are offered separately at https://ai-mql.com/aqsc.
+**English summary.** AQSC (AIMQL Security Check) is a private set of criteria by AI MQL LLC for how a contact form (AQSC-I, 8 criteria) and business use of generative AI (AQSC-II, 7 criteria) handle information. This repository publishes the criteria (v1.0) and the implementation of a free AQSC-I self-declaration register. File preparation and prechecks are available. Public registration and badge issuance are not open yet. Do not submit a registration issue. See [service availability](https://ai-mql.com/en/aqsc/status). Each registry event is hash-chained and attested to the public Sigstore transparency log, so the operator cannot quietly rewrite the registry; this shows where a record came from and that it has not changed, not that a declaration is true. A self-declaration is a first-party statement. It is not a review, certification or assurance by AI MQL. Third-party reviews are offered separately at https://ai-mql.com/aqsc.
 
 **Related reading.** On 2 January 2027, Press Release Network published AI MQL LLC’s [announcement of ten new guides](https://pressrelease.network/press-release-distribution/ai-mql-adds-ten-guides-on-missing-files-form-privacy-and-everyday-technology-problems). The [Google Forms example](https://ai-mql.com/en/features/forms-branching) shows how a customer who chooses pickup can still be asked for a delivery address. It illustrates how to check the purpose of required fields under AQSC-I item I-02.

@@ -7,6 +7,8 @@ description: 自社の問い合わせフォームを AQSC-I 第1.0版（AIMQL Se
 
 版 0.2（自己適合宣言 規程 0.2、AQSC-I 第1.0版に対応）
 
+> **自己適合宣言の登録状況（2027年1月2日確認）**　現在利用できるのは宣言ファイルの作成と登録前チェックです。登録の一般受付と自己適合宣言用バナーの発行は準備中です。公開リポジトリの閲覧や機械点検で登録が完了することはありません。申請用の Issue や証跡を投稿しないでください。[受付状況](https://ai-mql.com/aqsc/status)と[公開API](https://aqsc.ai-mql.com/api/v1/declaration-kit)の `registration.open` をご確認ください。
+
 ## この作業の位置づけ
 
 - 運営者が、自社の問い合わせフォーム1つを AQSC-I 第1.0版の8項目に照らして自分で点検し、全項目を満たすときに「自己適合宣言」を作る作業です。
@@ -169,12 +171,11 @@ description: 自社の問い合わせフォームを AQSC-I 第1.0版（AIMQL Se
   - first_party：この宣言は当社自身によるもので、第三者による審査・認証・保証ではない。
   - withdraw_on_change：設定に重要な変更があったとき、事故や漏えいの疑いがあるときは、宣言を取り下げてバナーを外す。
 
-### 5. 設置と登録を案内する
+### 5. 手元で確認し、公開前に止める
 
-1. （任意）手元で書式を確かめる：`node tools/verify.mjs --file aqsc-declaration.json`。置いたあとに、登録と同じ検証がどこまで通るかを見る：`node tools/precheck.mjs （フォームのURL）`
-2. フォームと同じホストの `https://（ホスト名）/.well-known/aqsc-declaration.json` に置く。転送をはさまず、その場所で直接開けること。
-3. https://github.com/veritaschain/aqsc/issues/new?template=register.yml から登録を申請する。数分で機械検証が走り、通ればその場で登録番号とバナーのコードが返ります。
-4. 証跡の原本（ハッシュ値を計算したファイルそのもの）は、有効期限まで手元に保管する。
+1. 希望があれば、手元で書式を確認する。 `node tools/verify.mjs --file aqsc-declaration.json`
+2. 宣言ファイルと証跡は手元で保管する。公開場所への設置、登録申請やバナー発行は行わない。
+3. [提供状況](https://ai-mql.com/aqsc/status) を案内する。下記の登録、表示や有効期限に関する説明は受付開始後の規程であり、準備したファイル自体に登録の効力はないと伝える。
 
 最後に、次を必ず伝えます。
 

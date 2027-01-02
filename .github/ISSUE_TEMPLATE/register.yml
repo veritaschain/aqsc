@@ -1,31 +1,18 @@
-name: 自己適合宣言の登録
-description: AQSC-I の自己適合宣言を登録簿に載せます。送信すると機械検証が自動で走ります。
-title: "[登録] "
-labels: ["registration"]
+name: 自己適合宣言の手順に関する質問（登録は準備中）
+description: 登録申請の一般受付は始まっていません。公開されている手順に関する質問専用です。
+title: "[手順の質問] "
 body:
   - type: markdown
     attributes:
       value: |
-        先に、宣言ファイルを `https://（フォームのホスト名）/.well-known/aqsc-declaration.json` に置いてください。
-        手順は [自己適合宣言 規程](https://github.com/veritaschain/aqsc/blob/main/self-declaration/RULES.md) にあります。
+        **このフォームから登録はできません。** 宣言ファイルの作成と登録前チェックを利用できます。
+        [受付状況](https://ai-mql.com/aqsc/status) と [自己適合宣言の規程](https://github.com/veritaschain/aqsc/blob/main/self-declaration/RULES.md) をご覧ください。
 
-        **このIssueは公開されます。** パスワード、顧客情報、社内の資料は書かないでください。必要なのはフォームのURLだけです。
-  - type: input
-    id: form_url
+        投稿は公開されます。フォームURL・宣言ファイル・証跡・連絡先・機密情報は記入しないでください。
+  - type: textarea
+    id: question
     attributes:
-      label: 問い合わせフォームのURL
-      description: フォームが表示されるページの最終的なURL。宣言ファイルの form_url と同じものを書いてください。
-      placeholder: https://www.example.co.jp/contact/
+      label: 手順に関する質問
+      description: 対象の項目番号と、わかりにくい箇所を一般的な表現で記入してください。
     validations:
       required: true
-  - type: checkboxes
-    id: confirmations
-    attributes:
-      label: 確認事項
-      options:
-        - label: 自社が運営するフォームであり、宣言ファイルは当社の責任者が了承したものです。
-          required: true
-        - label: これは自己適合宣言の登録であり、AI MQL合同会社による審査・認証・保証ではないことを理解しています。
-          required: true
-        - label: 自己適合宣言 規程 0.2 に同意し、登録簿に載る情報が公開されることを了承します。
-          required: true
